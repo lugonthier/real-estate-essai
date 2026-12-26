@@ -1,0 +1,27 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Commit of the version to put back in production
+        required: true
+
+env:
+  IMAGE: ghcr.io/lugonthier/real-estate-essai
+
+jobs:
+  production:
+    environment: production
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: docker buildx imagetools create --tag "$IMAGE:production" "$IMAGE:$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
