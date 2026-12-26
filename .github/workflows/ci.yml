@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+env:
+  IMAGE: ghcr.io/lugonthier/real-estate-essai
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -22,11 +25,21 @@ jobs:
 
   image:
     needs: tests
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: model
           path: model/
-      - run: docker build --tag real-estate .
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: docker build --tag $IMAGE:$GITHUB_SHA --build-arg VERSION=$GITHUB_SHA .
+      - run: docker push $IMAGE:$GITHUB_SHA
