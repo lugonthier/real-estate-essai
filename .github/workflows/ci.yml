@@ -44,8 +44,8 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - run: docker build --build-arg VERSION=${{ github.sha }} --tag $IMAGE:${{ github.sha }} .
-      - run: docker push $IMAGE:${{ github.sha }}
+      - run: docker build --build-arg VERSION=$GITHUB_SHA --tag $IMAGE:$GITHUB_SHA .
+      - run: docker push $IMAGE:$GITHUB_SHA
 
   production:
     needs: image
@@ -59,4 +59,4 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - run: docker buildx imagetools create --tag $IMAGE:production $IMAGE:${{ github.sha }}
+      - run: docker buildx imagetools create --tag $IMAGE:production $IMAGE:$GITHUB_SHA
