@@ -15,10 +15,18 @@ jobs:
       - run: uv run train.py
       - run: cat model/metrics.json >> $GITHUB_STEP_SUMMARY
       - run: uv run pytest
+      - uses: actions/upload-artifact@v7
+        with:
+          name: model
+          path: model/
 
   image:
     needs: tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: model
+          path: model/
       - run: docker build --tag real-estate .
