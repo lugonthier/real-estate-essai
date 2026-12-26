@@ -1,0 +1,6 @@
+*
+!pyproject.toml
+!uv.lock
+!train.py
+!api.py
+!model/
