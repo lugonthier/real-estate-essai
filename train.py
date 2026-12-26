@@ -17,7 +17,7 @@ MODEL = Path("model/model.joblib")
 METRICS = Path("model/metrics.json")
 
 # The smallest number of sales in a leaf of a tree: the larger it is, the lighter the model.
-MIN_SAMPLES_LEAF = 10
+MIN_SAMPLES_LEAF = 30
 
 
 def load():
